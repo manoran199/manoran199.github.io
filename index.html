@@ -2,6 +2,7 @@
 <html>
 <head>
 <title>Manoranjan Kumar Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
 
@@ -13,38 +14,70 @@ color:#222;
 }
 
 header{
-background:#0b5ed7;
+background:linear-gradient(135deg,#0b5ed7,#3b82f6);
 color:white;
 padding:60px 20px;
 text-align:center;
 }
 
+.profile-img{
+width:140px;
+height:140px;
+border-radius:50%;
+border:5px solid white;
+object-fit:cover;
+margin-bottom:20px;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
 section{
-padding:40px 20px;
-max-width:900px;
+padding:50px 20px;
+max-width:1000px;
 margin:auto;
 }
 
-h1,h2{
-margin-bottom:15px;
+h1{
+margin:10px 0;
+font-size:40px;
+}
+
+h2{
+margin-bottom:20px;
+color:#0b5ed7;
+}
+
+p{
+line-height:1.6;
+}
+
+.grid{
+display:grid;
+gap:20px;
 }
 
 .projects{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:20px;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+.services{
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
 }
 
 .card{
 background:white;
 padding:20px;
-border-radius:10px;
-box-shadow:0 4px 10px rgba(0,0,0,0.1);
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
 }
 
 .skills{
 display:grid;
-grid-template-columns:repeat(3,1fr);
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
 gap:10px;
 }
 
@@ -57,21 +90,39 @@ text-align:center;
 font-size:14px;
 }
 
+button{
+background:white;
+color:#0b5ed7;
+border:none;
+padding:12px 18px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+margin:5px;
+}
+
+button.primary{
+background:#0b5ed7;
+color:white;
+}
+
+form{
+display:grid;
+gap:10px;
+}
+
+input,textarea{
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
 footer{
 text-align:center;
 padding:20px;
 background:#0b5ed7;
 color:white;
 margin-top:40px;
-}
-
-button{
-background:#0b5ed7;
-color:white;
-border:none;
-padding:10px 15px;
-border-radius:6px;
-cursor:pointer;
 }
 
 </style>
@@ -81,47 +132,68 @@ cursor:pointer;
 <body>
 
 <header>
-<h1>Hi, I'm Manoranjan Kumar</h1>
-<p>I build modern web applications, automation tools and AI solutions.</p>
 
+<img src="https://i.imgur.com/0y0y0y0.png" class="profile-img">
+
+<h1>Manoranjan Kumar</h1>
+
+<p>Full Stack Developer | AI Enthusiast | Automation Expert</p>
+
+<a href="#contact">
 <button>Contact Me</button>
+</a>
+
+<a href="CV.pdf" download>
+<button class="primary">Download CV</button>
+</a>
+
 </header>
 
 <section>
-
 <h2>About Me</h2>
-
 <p>
-I am passionate about Python, full-stack development, and Generative AI.
-I enjoy creating automation tools, websites, and applications that solve real-world problems.
+I specialize in building websites, software tools, and AI powered solutions that improve efficiency and solve real problems. My interests include automation, data science, and full stack development.
 </p>
+</section>
+
+<section>
+<h2>Services</h2>
+
+<div class="grid services">
+
+<div class="card">Web Development</div>
+<div class="card">Application Development</div>
+<div class="card">Excel Automation</div>
+<div class="card">Data Science</div>
+<div class="card">Software Automation Tools</div>
+
+</div>
 
 </section>
 
 <section>
-
 <h2>Projects</h2>
 
-<div class="projects">
+<div class="grid projects">
 
 <div class="card">
 <h3>Govt Exam Auto Fill Form Automation</h3>
-<p>Automation tool that fills government exam forms quickly and accurately.</p>
+<p>Automation tool that fills forms quickly and accurately.</p>
 </div>
 
 <div class="card">
 <h3>Ebook Selling Ecommerce Website</h3>
-<p>Full-stack ecommerce platform for selling digital books online.</p>
+<p>Full stack ecommerce platform for selling digital books.</p>
 </div>
 
 <div class="card">
 <h3>Patient Medical History Portfolio</h3>
-<p>System to manage and track patient records securely.</p>
+<p>System for managing healthcare records securely.</p>
 </div>
 
 <div class="card">
 <h3>Student Digital Score Card</h3>
-<p>Web app to monitor and analyze student performance digitally.</p>
+<p>Application to track and analyze student performance.</p>
 </div>
 
 </div>
@@ -129,11 +201,9 @@ I enjoy creating automation tools, websites, and applications that solve real-wo
 </section>
 
 <section>
-
 <h2>Skills</h2>
 
 <div class="skills">
-
 <div class="skill">Python</div>
 <div class="skill">Java</div>
 <div class="skill">JavaScript</div>
@@ -148,17 +218,30 @@ I enjoy creating automation tools, websites, and applications that solve real-wo
 <div class="skill">NumPy</div>
 <div class="skill">Generative AI</div>
 <div class="skill">Prompt Engineering</div>
-
 </div>
 
 </section>
 
+<section id="contact">
+<h2>Contact Me</h2>
+
+<form action="mailto:your-email@gmail.com" method="post" enctype="text/plain">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<textarea placeholder="Your Message" rows="5"></textarea>
+
+<button class="primary">Send Email</button>
+
+</form>
+
+</section>
+
 <footer>
-
 © 2026 Manoranjan Kumar
-
 </footer>
 
 </body>
-
 </html>
