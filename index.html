@@ -13,80 +13,62 @@ background:#f4f8ff;
 color:#222;
 }
 
+nav{
+position:sticky;
+top:0;
+background:white;
+padding:12px 20px;
+box-shadow:0 2px 8px rgba(0,0,0,0.05);
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+nav a{
+margin-left:15px;
+text-decoration:none;
+color:#0b5ed7;
+font-weight:bold;
+font-size:14px;
+}
+
 header{
 background:linear-gradient(135deg,#0b5ed7,#3b82f6);
 color:white;
-padding:30px 17px;
-text-align:center;
+padding:25px 20px;
+}
+
+.header-container{
+display:flex;
+align-items:center;
+gap:20px;
+max-width:1000px;
+margin:auto;
+flex-wrap:wrap;
 }
 
 .profile-img{
-width:100px;
-height:100px;
+width:80px;
+height:80px;
 border-radius:50%;
-border:4px solid white;
+border:3px solid white;
 object-fit:cover;
-margin-bottom:12px;
-box-shadow:0 4px 12px rgba(0,0,0,0.18);
+box-shadow:0 3px 8px rgba(0,0,0,0.2);
 }
 
-section{
-padding:50px 20px;
-max-width:1000px;
-margin:auto;
+.header-text{
+flex:1;
+min-width:250px;
 }
 
 h1{
-margin:10px 0;
-font-size:40px;
+margin:0;
+font-size:26px;
 }
 
-h2{
-margin-bottom:20px;
-color:#0b5ed7;
-}
-
-p{
-line-height:1.6;
-}
-
-.grid{
-display:grid;
-gap:20px;
-}
-
-.projects{
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-}
-
-.services{
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-}
-
-.card{
-background:white;
-padding:20px;
-border-radius:12px;
-box-shadow:0 6px 18px rgba(0,0,0,0.08);
-transition:0.3s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-}
-
-.skills{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
-gap:10px;
-}
-
-.skill{
-background:#0b5ed7;
-color:white;
-padding:8px;
-border-radius:6px;
-text-align:center;
+.subtitle{
+margin:6px 0 10px 0;
 font-size:14px;
 }
 
@@ -94,35 +76,89 @@ button{
 background:white;
 color:#0b5ed7;
 border:none;
-padding:12px 18px;
-border-radius:8px;
+padding:8px 14px;
+border-radius:6px;
 cursor:pointer;
 font-weight:bold;
-margin:5px;
+margin-right:8px;
+margin-top:6px;
+font-size:13px;
 }
 
 button.primary{
 background:#0b5ed7;
 color:white;
+border:1px solid white;
 }
 
-form{
+section{
+padding:40px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+h2{
+color:#0b5ed7;
+margin-bottom:20px;
+}
+
+.grid{
 display:grid;
+gap:18px;
+}
+
+.services, .projects{
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+}
+
+.card{
+background:white;
+padding:18px;
+border-radius:10px;
+box-shadow:0 5px 14px rgba(0,0,0,0.07);
+transition:0.3s;
+font-size:14px;
+}
+
+.card:hover{
+transform:translateY(-4px);
+}
+
+.skills{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
 gap:10px;
 }
 
-input,textarea{
-padding:10px;
+.skill{
+background:white;
+border:1px solid #dbeafe;
+padding:8px;
 border-radius:6px;
-border:1px solid #ccc;
+font-size:13px;
+text-align:center;
+}
+
+.contact-box{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 14px rgba(0,0,0,0.07);
 }
 
 footer{
 text-align:center;
-padding:20px;
+padding:18px;
 background:#0b5ed7;
 color:white;
-margin-top:40px;
+font-size:13px;
+}
+
+@media(max-width:600px){
+.header-container{
+flex-direction:column;
+text-align:center;
+}
 }
 
 </style>
@@ -131,116 +167,117 @@ margin-top:40px;
 
 <body>
 
-<header>
+<nav>
+<div><strong>Manoranjan Kumar</strong></div>
+<div>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
 
+<header>
+<div class="header-container">
 <img src="image.jpg" class="profile-img">
 
+<div class="header-text">
 <h1>Manoranjan Kumar</h1>
+<div class="subtitle">Full Stack Developer | AI Enthusiast | Automation Expert</div>
 
-<p>Full Stack Developer | AI Enthusiast | Automation Expert</p>
+<a href="#contact"><button>Contact</button></a>
+<a href="CV.pdf" download><button class="primary">Download CV</button></a>
+<a href="https://github.com" target="_blank"><button>GitHub</button></a>
+<a href="https://linkedin.com" target="_blank"><button>LinkedIn</button></a>
 
-<a href="#contact">
-<button>Contact Me</button>
-</a>
-
-<a href="CV.pdf" download>
-<button class="primary">Download CV</button>
-</a>
-
+</div>
+</div>
 </header>
 
-<section>
-<h2>About Me</h2>
+<section id="about">
+<h2>About</h2>
 <p>
-I specialize in building websites, software tools, and AI powered solutions that improve efficiency and solve real problems. My interests include automation, data science, and full stack development.
+Certified Full Stack Developer with B.Tech in Electronics and Communication Engineering from SRM Chennai. Passionate about building digital solutions for the software industry using AI, automation, and modern web technologies.
 </p>
 </section>
 
-<section>
+<section id="services">
 <h2>Services</h2>
-
 <div class="grid services">
-
-<div class="card">Web Development</div>
-<div class="card">Application Development</div>
-<div class="card">Excel Automation</div>
-<div class="card">Data Science</div>
-<div class="card">Software Automation Tools</div>
-
+<div class="card">🌐 Web Development</div>
+<div class="card">📱 Application Development</div>
+<div class="card">📊 Excel Automation</div>
+<div class="card">🤖 Data Science</div>
+<div class="card">⚙️ Software Automation Tools</div>
 </div>
-
 </section>
 
-<section>
+<section id="projects">
 <h2>Projects</h2>
-
 <div class="grid projects">
 
 <div class="card">
-<h3>Govt Exam Auto Fill Form Automation</h3>
+<strong>Govt Exam Auto Fill Form Automation</strong>
 <p>Automation tool that fills forms quickly and accurately.</p>
 </div>
 
 <div class="card">
-<h3>Ebook Selling Ecommerce Website</h3>
+<strong>Ebook Selling Ecommerce Website</strong>
 <p>Full stack ecommerce platform for selling digital books.</p>
 </div>
 
 <div class="card">
-<h3>Patient Medical History Portfolio</h3>
+<strong>Patient Medical History Portfolio</strong>
 <p>System for managing healthcare records securely.</p>
 </div>
 
 <div class="card">
-<h3>Student Digital Score Card</h3>
+<strong>Student Digital Score Card</strong>
 <p>Application to track and analyze student performance.</p>
 </div>
 
 </div>
-
 </section>
 
-<section>
+<section id="skills">
 <h2>Skills</h2>
-
 <div class="skills">
-<div class="skill">Python</div>
-<div class="skill">Java</div>
-<div class="skill">JavaScript</div>
-<div class="skill">React</div>
-<div class="skill">Django</div>
-<div class="skill">PostgreSQL</div>
-<div class="skill">HTML</div>
-<div class="skill">CSS</div>
-<div class="skill">Git</div>
-<div class="skill">Android</div>
-<div class="skill">Pandas</div>
-<div class="skill">NumPy</div>
-<div class="skill">Generative AI</div>
-<div class="skill">Prompt Engineering</div>
+<div class="skill">🐍 Python</div>
+<div class="skill">☕ Java</div>
+<div class="skill">🟨 JavaScript</div>
+<div class="skill">⚛️ React</div>
+<div class="skill">🌿 Django</div>
+<div class="skill">🐘 PostgreSQL</div>
+<div class="skill">📄 HTML</div>
+<div class="skill">🎨 CSS</div>
+<div class="skill">🔧 Git</div>
+<div class="skill">📱 Android</div>
+<div class="skill">📊 Pandas</div>
+<div class="skill">🔢 NumPy</div>
+<div class="skill">🤖 Generative AI</div>
+<div class="skill">💡 Prompt Eng</div>
 </div>
-
 </section>
 
 <section id="contact">
-<h2>Contact Me</h2>
+<h2>Contact</h2>
+<div class="contact-box">
+<p><strong>Mobile:</strong> 9962389606</p>
+<p><strong>Email:</strong> kmanoranjan3@gmail.com</p>
 
-<form action="mailto:kmanoranjan2@gmail.com" method="post" enctype="text/plain">
-
+<form action="mailto:kmanoranjan3@gmail.com" method="post" enctype="text/plain">
 <input type="text" placeholder="Your Name" required>
-
 <input type="email" placeholder="Your Email" required>
-
-<textarea placeholder="Your Message" rows="5"></textarea>
-
+<textarea placeholder="Message" rows="4"></textarea>
 <button class="primary">Send Email</button>
-
 </form>
 
+</div>
 </section>
 
 <footer>
-© 2026 Manoranjan Kumar
+© 2026 Manoranjan Kumar | Building Digital Solutions
 </footer>
 
 </body>
